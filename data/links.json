@@ -10,5 +10,7 @@
   "statForm": { "label": "Submit Event Stats", "url": "https://docs.google.com/forms/d/e/1FAIpQLSdSS9TZv1UfqpA8cfAs_FWOBN24wP-fX_O_sRiPPjrsA1E5bw/viewform" },
   "bookingRequest": { "label": "New Event Booking Request", "url": "https://docs.google.com/forms/d/e/1FAIpQLSdaBeNfmNrIq3jO7atgnHouGuB4SLYWzUOqAaV9ZWa9FnMIiQ/viewform" },
   "reimbursement": { "label": "Reimbursement Request", "url": "https://forms.gle/uhBMpgjdpVCykD539" },
-  "fineForm": { "label": "Fine Submission Form", "url": "https://docs.google.com/forms/d/e/1FAIpQLSe6ftBWgDozOwmP1a-dLNXJLuzHb1z0lDVa-Y6GnpLYGDTpKQ/viewform?usp=dialog" }
+  "fineForm": { "label": "Fine Submission Form", "url": "https://docs.google.com/forms/d/e/1FAIpQLSe6ftBWgDozOwmP1a-dLNXJLuzHb1z0lDVa-Y6GnpLYGDTpKQ/viewform?usp=dialog" },
+  "statAudit": { "label": "My Stat Audit", "url": "https://allinalan.github.io/rsd-events/" },
+  "pickingOrder": { "label": "Picking Order", "url": "https://allinalan.github.io/rsd-events/picking.html" }
 }

@@ -43,5 +43,13 @@
   "fineForm": {
     "label": "Fine Submission Form",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSe6ftBWgDozOwmP1a-dLNXJLuzHb1z0lDVa-Y6GnpLYGDTpKQ/viewform?usp=dialog"
+  },
+  "statAudit": {
+    "label": "My Stat Audit",
+    "url": "https://allinalan.github.io/rsd-events/"
+  },
+  "pickingOrder": {
+    "label": "Picking Order",
+    "url": "https://allinalan.github.io/rsd-events/picking.html"
   }
 }

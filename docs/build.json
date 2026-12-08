@@ -1,5 +1,5 @@
 {
-  "fingerprint": "e57f06ad91a71d17",
+  "fingerprint": "a77bd0f6ea29a554",
   "pages": [
     "dates",
     "home",
@@ -11,7 +11,8 @@
     "scripts",
     "service",
     "speakers",
-    "sunny"
+    "sunny",
+    "tools"
   ],
   "events": 5
 }
