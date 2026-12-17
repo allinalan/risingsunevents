@@ -1,7 +1,7 @@
 {
   "_comment": "Important Dates. Written by the webmaster on Alan's approve (rsd-shift-picking webmaster.js); SUNNY reads this file. Times are Arizona time (no daylight saving).",
   "timezone": "America/Phoenix",
-  "updated": "2026-11-18",
+  "updated": "2026-12-17",
   "events": [
     {
       "id": "2026-12-01-freshmen-jv-meeting",
@@ -29,7 +29,7 @@
       "date": "2027-01-13",
       "start": "09:00",
       "end": "11:00",
-      "place": "East Valley Office, 1811 South Alma School Road STE 275, Mesa, AZ 85210",
+      "place": "Matt Foss's house, 3319 S Shafer Dr, Tempe, Arizona 85282",
       "kind": "events-team",
       "note": ""
     },
@@ -39,7 +39,7 @@
       "date": "2027-01-13",
       "start": "11:00",
       "end": "12:00",
-      "place": "East Valley Office, 1811 South Alma School Road STE 275, Mesa, AZ 85210",
+      "place": "Matt Foss's house, 3319 S Shafer Dr, Tempe, Arizona 85282",
       "kind": "picking",
       "note": ""
     },
@@ -49,7 +49,7 @@
       "date": "2027-01-13",
       "start": "12:00",
       "end": "17:00",
-      "place": "East Valley Office, 1811 South Alma School Road STE 275, Mesa, AZ 85210",
+      "place": "Matt Foss's house, 3319 S Shafer Dr, Tempe, Arizona 85282",
       "kind": "events-team",
       "note": ""
     }
