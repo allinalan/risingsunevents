@@ -121,4 +121,15 @@ t('the real site writes pages.json: every page, home first, each with words and 
   assert.ok(pj.pages.some(p => p.slug === 'kiosk'));
   fs.rmSync(out, { recursive: true, force: true });
 });
+t('short links: each is a page that goes on to its address, keeping # and adding the prefix', () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'rse-short-'));
+  const r = build(out);
+  assert.deepStrictEqual(r.problems, []);
+  const stats = fs.readFileSync(path.join(out, 'stats', 'index.html'), 'utf8');
+  assert.ok(stats.includes('location.replace("https://sunny-rsd.vercel.app/?tab=stats"+h)'), stats);
+  const list = fs.readFileSync(path.join(out, 'list', 'index.html'), 'utf8');
+  assert.ok(list.includes('p="rep-"'), list);
+  assert.ok(fs.existsSync(path.join(out, 'form', 'index.html')));
+  fs.rmSync(out, { recursive: true, force: true });
+});
 console.log(`${n} passed`);

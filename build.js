@@ -295,6 +295,16 @@ ${main}
 `;
 }
 
+/** A short link's page (data/short-links.json): on to `to`, keeping what is after #, with `hashPrefix` put in front when it
+ *  is not already there (/list#sarah-krick -> the audit page's #rep-sarah-krick). */
+function shortLinkPage(to, hashPrefix = '') {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Rising Sun Division</title><meta name="robots" content="noindex">
+<script>(function(){var h=location.hash,p=${JSON.stringify(hashPrefix)};if(h&&p&&h.indexOf('#'+p)!==0)h='#'+p+h.slice(1);location.replace(${JSON.stringify(to)}+h)})()</script>
+<meta http-equiv="refresh" content="1; url=${esc(to)}">
+</head><body><p><a href="${esc(to)}">Continue</a></p></body></html>
+`;
+}
+
 function redirectPage(to, canonical) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>
 <link rel="canonical" href="${esc(canonical)}"><meta name="robots" content="noindex">
@@ -328,6 +338,17 @@ function build(outDir) {
     if (oldSeen[o]) problems.push(`old address ${o} is claimed by both ${oldSeen[o]} and ${p.slug}`);
     if (bySlug[o.slice(1)]) problems.push(`old address ${o} is also a page of its own`);
     oldSeen[o] = p.slug;
+  }
+
+  // short links (data/short-links.json): a name that is a page or an old address, or a `to` that is not https, is refused
+  let shortLinks = {};
+  try { shortLinks = (readJson('data/short-links.json') || {}).links || {}; } catch (e) { problems.push(`data/short-links.json cannot be read (${e.message})`); }
+  for (const [name, l] of Object.entries(shortLinks)) {
+    if (!/^[a-z0-9-]+$/.test(name)) problems.push(`data/short-links.json "${name}": a name is lower-case letters, digits and dashes`);
+    if (bySlug[name]) problems.push(`data/short-links.json "${name}" is also a page (content/${name}.md)`);
+    if (oldSeen['/' + name]) problems.push(`data/short-links.json "${name}" is also an old address of ${oldSeen['/' + name]}`);
+    if (!l || !/^https:\/\//.test(String(l.to || ''))) problems.push(`data/short-links.json "${name}": "to" must start with https://`);
+    if (l && l.hashPrefix !== undefined && !/^[a-z0-9-]*$/.test(String(l.hashPrefix))) problems.push(`data/short-links.json "${name}": hashPrefix is letters, digits and dashes`);
   }
 
   fs.rmSync(outDir, { recursive: true, force: true });
@@ -400,6 +421,12 @@ function build(outDir) {
     }
   }
 
+  for (const [name, l] of Object.entries(shortLinks)) {
+    if (!l || !/^https:\/\//.test(String(l.to || '')) || bySlug[name] || oldSeen['/' + name] || !/^[a-z0-9-]+$/.test(name)) continue;
+    fs.mkdirSync(path.join(outDir, name), { recursive: true });
+    fs.writeFileSync(path.join(outDir, name, 'index.html'), shortLinkPage(l.to, l.hashPrefix || ''));
+  }
+
   // assets: copy everything under assets/ to the site root (img/, files/, site.css, favicon.svg)
   const copyDir = (src, dst) => {
     for (const ent of fs.readdirSync(src, { withFileTypes: true })) {
@@ -432,7 +459,7 @@ function build(outDir) {
 
   // build.json: a fingerprint of every input, so a publish can be read back from the live site.
   const h = crypto.createHash('sha256');
-  for (const rel of ['data/site.json', 'data/links.json', 'data/dates.json', ...files.map(f => 'content/' + f)]) h.update(rel + '\0' + fs.readFileSync(path.join(ROOT, rel)));
+  for (const rel of ['data/site.json', 'data/links.json', 'data/dates.json', 'data/short-links.json', ...files.map(f => 'content/' + f)]) if (fs.existsSync(path.join(ROOT, rel))) h.update(rel + '\0' + fs.readFileSync(path.join(ROOT, rel)));
   const fingerprint = h.digest('hex').slice(0, 16);
   fs.writeFileSync(path.join(outDir, 'build.json'), JSON.stringify({ fingerprint, pages: pages.map(p => p.slug), events: dates.events.length }, null, 2) + '\n');
   return { problems, fingerprint, pages: pages.map(p => p.slug) };
@@ -465,4 +492,4 @@ if (require.main === module) {
   console.log(`${check ? 'check ok' : 'built docs/'}: ${r.pages.length} pages, fingerprint ${r.fingerprint}`);
 }
 
-module.exports = { build, renderBody, checkDates, icsFor, sortEvents, pageText };
+module.exports = { shortLinkPage, build, renderBody, checkDates, icsFor, sortEvents, pageText };
