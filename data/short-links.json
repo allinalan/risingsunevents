@@ -1,0 +1,8 @@
+{
+ "_about": "Short links reps get in texts (Alan, 2026-12-19: \"Is there a way to shorten these URLs so they look a little bit nicer?\", then \"go with the recommendation\"). Each is a page on this site that sends the rep on to `to`, keeping anything after # (with `hashPrefix` added in front when it is not there: /list#sarah-krick goes to the audit page's #rep-sarah-krick). One place to change where a link goes, and every text already sent keeps working. Built by build.js into docs/<name>/index.html; a name may not be a page or an old address. `to` must start with https://. stats points at SUNNY's old address on purpose: every rep with SUNNY today is signed in there (SUNNY remembers a rep per address); point it at https://sunny.risingsunevents.net/?tab=stats once SUNNY hands reps over to the new address.",
+ "links": {
+  "stats": { "to": "https://sunny-rsd.vercel.app/?tab=stats", "what": "SUNNY's Stats tab, where reps file their event stats" },
+  "form": { "to": "https://forms.gle/5wU8m62uginGq6SZ9", "what": "the Google form for event stats (the backup to SUNNY)" },
+  "list": { "to": "https://allinalan.github.io/rsd-events/", "hashPrefix": "rep-", "what": "the team's stat audit page; /list#<rep id> opens that rep's own list" }
+ }
+}
